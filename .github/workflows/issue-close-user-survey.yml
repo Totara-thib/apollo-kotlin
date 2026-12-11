@@ -1,8 +1,6 @@
 name: issue-close-user-survey
 
 on:
-  push:
-    branches: [ tmp-ci-run ]
   issues:
     types: [closed]
 

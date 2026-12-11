@@ -20,7 +20,7 @@ permissions:
 
 jobs:
   preview:
-    runs-on: macos-15
+    runs-on: ubuntu-latest
     if: ${{ true }}
     steps:
       - if: ${{ false }}

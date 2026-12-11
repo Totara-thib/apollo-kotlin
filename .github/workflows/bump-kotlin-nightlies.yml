@@ -9,7 +9,7 @@ on:
 
 jobs:
   push-kotlin-nightlies-branch:
-    runs-on: macos-15
+    runs-on: ubuntu-latest
     permissions:
       # the script force-pushes the kotlin-nightlies branch with the checkout credentials
       contents: write

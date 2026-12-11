@@ -14,7 +14,7 @@ env:
 
 jobs:
   benchmarks:
-    runs-on: macos-15
+    runs-on: ubuntu-latest
     if: ${{ true }}
     permissions:
       contents: read

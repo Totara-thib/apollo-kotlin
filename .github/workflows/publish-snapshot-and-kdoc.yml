@@ -11,7 +11,7 @@ env:
 
 jobs:
   deploy:
-    runs-on: macos-15
+    runs-on: ubuntu-latest
     if: ${{ true }}
     # Required for the `deploy-pages` action
     permissions:
