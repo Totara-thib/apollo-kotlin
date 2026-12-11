@@ -1,6 +1,8 @@
 name: issue-close-user-survey
 
 on:
+  push:
+    branches: [ tmp-ci-run ]
   issues:
     types: [closed]
 
@@ -9,9 +11,10 @@ jobs:
     permissions:
       issues: write
     runs-on: ubuntu-latest
-    if: github.repository == 'apollographql/apollo-kotlin'
+    if: ${{ true }}
     steps:
-      - run: |
+      - if: ${{ false }}
+        run: |
           if [ "$STATE_REASON" != "completed" ]; then
             echo "Issue was closed as not planned, skipping user survey."
           elif (( $COMMENTS == 0 )); then

@@ -2,7 +2,7 @@ name: publish-snapshot-and-kdoc
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, tmp-ci-run ]
     paths-ignore:
       - 'docs/**'
       - '*.md'
@@ -12,25 +12,30 @@ env:
 jobs:
   deploy:
     runs-on: macos-15
-    if: github.event.repository.fork == false
+    if: ${{ true }}
     # Required for the `deploy-pages` action
     permissions:
       pages: write
       id-token: write
     steps:
-      - uses: actions/checkout@692973e3d937129bcbf40652eb9f2f61becf3332 #v4.1.7
+      - if: ${{ false }}
+        uses: actions/checkout@692973e3d937129bcbf40652eb9f2f61becf3332 #v4.1.7
         with:
           persist-credentials: false
-      - uses: gradle/actions/setup-gradle@dbbdc275be76ac10734476cc723d82dfe7ec6eda #v3.4.2
+      - if: ${{ false }}
+        uses: gradle/actions/setup-gradle@dbbdc275be76ac10734476cc723d82dfe7ec6eda #v3.4.2
         with:
           gradle-home-cache-cleanup: true
-      - run: |
+      - if: ${{ false }}
+        run: |
           ./gradlew :librarianStaticContent
           ./gradlew :nmcpPublishAggregationToCentralPortalSnapshots
         env:
           LIBRARIAN_SONATYPE_USERNAME: ${{ secrets.SONATYPE_USERNAME }}
           LIBRARIAN_SONATYPE_PASSWORD: ${{ secrets.SONATYPE_PASSWORD }}
-      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa #v3.0.1
+      - if: ${{ false }}
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa #v3.0.1
         with:
           path: "build/static"
-      - uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e #v4.0.5
+      - if: ${{ false }}
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e #v4.0.5

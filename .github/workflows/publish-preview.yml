@@ -1,6 +1,8 @@
 name: publish-preview
 
 on:
+  push:
+    branches: [ tmp-ci-run ]
   workflow_dispatch:
     inputs:
       branch:
@@ -19,12 +21,14 @@ permissions:
 jobs:
   preview:
     runs-on: macos-15
-    if: github.event.repository.fork == false
+    if: ${{ true }}
     steps:
-      - uses: gradle/actions/setup-gradle@dbbdc275be76ac10734476cc723d82dfe7ec6eda #v3.4.2
+      - if: ${{ false }}
+        uses: gradle/actions/setup-gradle@dbbdc275be76ac10734476cc723d82dfe7ec6eda #v3.4.2
         with:
           gradle-home-cache-cleanup: true
-      - run: |
+      - if: ${{ false }}
+        run: |
           git clone --depth 1 --single-branch --branch ${{ inputs.branch }} https://github.com/$GITHUB_REPOSITORY
           cd apollo-kotlin
           LIBRARIAN_NIGHTLY=true ./gradlew librarianPublishToGcs

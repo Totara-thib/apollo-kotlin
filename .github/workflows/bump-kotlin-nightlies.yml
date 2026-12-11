@@ -1,6 +1,8 @@
 name: bump-kotlin-nightlies
 
 on:
+  push:
+    branches: [ tmp-ci-run ]
   schedule:
     - cron: '0 2 * * *'
   workflow_dispatch:
@@ -14,10 +16,12 @@ jobs:
       # and starts build-pull-request on it with gh workflow run
       actions: write
     steps:
-      - uses: actions/checkout@692973e3d937129bcbf40652eb9f2f61becf3332 #v4.1.7
+      - if: ${{ false }}
+        uses: actions/checkout@692973e3d937129bcbf40652eb9f2f61becf3332 #v4.1.7
         with:
           ref: kotlin-nightlies
           fetch-depth: 0
-      - run: ./scripts/bump-kotlin-nightlies.main.kts
+      - if: ${{ false }}
+        run: ./scripts/bump-kotlin-nightlies.main.kts
     env:
       GH_TOKEN: ${{ github.token }}

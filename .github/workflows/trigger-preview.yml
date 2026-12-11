@@ -1,6 +1,8 @@
 name: trigger-preview
 
 on:
+  push:
+    branches: [ tmp-ci-run ]
   schedule:
     - cron: '0 3 * * *'
   workflow_dispatch:
@@ -8,13 +10,14 @@ on:
 jobs:
   nightly:
     runs-on: macos-15
-    if: github.repository == 'apollographql/apollo-kotlin'
+    if: ${{ true }}
     permissions:
       contents: read
       # gh workflow run publish-preview.yml
       actions: write
     steps:
-      - run: |
+      - if: ${{ false }}
+        run: |
           GH_REPO=${GITHUB_REPOSITORY} gh workflow run publish-preview.yml -f branch=main -f prerelease=$(date '+%Y.%m.%d')
     env:
       GITHUB_TOKEN: ${{ github.token }}

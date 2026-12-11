@@ -1,6 +1,8 @@
 name: defer-integration-tests
 
 on:
+  push:
+    branches: [ tmp-ci-run ]
   schedule:
     - cron: '0 3 * * *'
 
@@ -13,7 +15,7 @@ env:
 jobs:
   defer-with-router-tests:
     runs-on: ubuntu-latest
-    if: github.repository == 'apollographql/apollo-kotlin'
+    if: ${{ true }}
     steps:
       - uses: actions/checkout@692973e3d937129bcbf40652eb9f2f61becf3332 #v4.1.7
         with:
@@ -44,7 +46,7 @@ jobs:
           ./gradlew --no-daemon --console plain -p tests :defer:allTests
   defer-with-apollo-server-tests:
     runs-on: ubuntu-latest
-    if: github.repository == 'apollographql/apollo-kotlin'
+    if: ${{ true }}
     steps:
       - uses: actions/checkout@692973e3d937129bcbf40652eb9f2f61becf3332 #v4.1.7
         with:
